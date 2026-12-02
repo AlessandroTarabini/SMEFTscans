@@ -2,7 +2,8 @@
 
   -2 dlnL(c) = (mu(c) - r)^T V^-1 (mu(c) - r) - min
 
-  r     : measured signal strengths (best-fit values in xs_scans/<obs>_asimov.txt)
+  r     : measured signal strengths: best-fit values in xs_scans/<obs>_asimov*.txt (Asimov, default)
+          or xs_scans/<obs>_observed*.txt (data, with --observed)
   V_ij  : sigma_i * rho_ij * sigma_j, with sigma = max(total_up, |total_down|) and
           rho from xs_scans/correlation_matrix.txt (bins that are not in the matrix are not used)
   mu(c) : scaling equation of each production mode i (decay f), averaged over the production modes:
@@ -29,10 +30,13 @@ Usage (one coefficient = 1D scan, two coefficients = 2D scan):
   python3 likelihoodScan.py chg chb=-0.02,0.02 --points 150   # a range given by hand is never adjusted
   python3 likelihoodScan.py chg --observables PTH NJ    # only a subset of the observables
   python3 likelihoodScan.py chg chgtil --custom         # custom treatment of the production modes and of the decay
+  python3 likelihoodScan.py chg chgtil --observed       # observed results instead of the Asimov ones
 
-Output: scans/scan_<coefficients>_<linear|quadratic>.txt and .pdf ("_custom" is added at the end of the name with --custom)
+Output: scans/scan_<coefficients>_<linear|quadratic>.txt and .pdf
+        ("_custom" and "_observed" are added at the end of the name with --custom and --observed)
 """
 import argparse
+import glob
 import os
 
 import matplotlib
@@ -56,8 +60,9 @@ OBSERVABLES = {"PTH": "PTH", "NJ": "NJ", "MassJ0J1": "MJJ", "PTJ0": "PTJ0", "DPh
 SCALINGS = {"linear": (1, "linear-only"), "quadratic": (2, "linear+quadratic")}
 
 
-def load_inputs(observables, label=""):
-    """Scaling terms, measured values and inverse covariance for the bins of the correlation matrix."""
+def load_inputs(observables, label="", data="asimov"):
+    """Scaling terms, measured values and inverse covariance for the bins of the correlation matrix.
+    data: "asimov" or "observed", the measurements are read from xs_scans/<obs>_<data>*.txt."""
     # correlation matrix: one row per POI, "r_<obs>_<bin> rho_0 rho_1 ..."
     pois, rho = [], []
     with open(f"{XS_DIR}/correlation_matrix.txt") as f:
@@ -71,7 +76,9 @@ def load_inputs(observables, label=""):
     for obs in observables:
         # measurements: "POI best_fit total_up total_down ..."
         measured = []
-        with open(f"{XS_DIR}/{obs}_asimov.txt") as f:
+        files = glob.glob(f"{XS_DIR}/{obs}_{data}*.txt")  # e.g. PTH_observed.txt, NJ_observed_scan.txt
+        assert len(files) == 1, f"Expected one file {XS_DIR}/{obs}_{data}*.txt, found {len(files)}"
+        with open(files[0]) as f:
             for line in f:
                 if line.startswith("r_"):
                     poi, fit, up, down = line.split()[:4]
@@ -238,12 +245,14 @@ if __name__ == "__main__":
     parser.add_argument("--points", type=int, help="points per coefficient (default: 201 for 1D, 101 for 2D)")
     parser.add_argument("--observables", nargs="+", default=list(OBSERVABLES), choices=list(OBSERVABLES))
     parser.add_argument("--custom", action="store_true", help='use the scaling equations with the custom treatment (production modes and decay), output labelled "_custom"')
+    parser.add_argument("--observed", action="store_true", help='use the observed results instead of the Asimov ones, output labelled "_observed"')
     args = parser.parse_args()
     if len(args.coefficients) > 2:
         parser.error("at most two coefficients can be scanned")
     label = "_custom" if args.custom else ""
+    data = "observed" if args.observed else "asimov"
 
-    scaling, best, cov_inv = load_inputs(args.observables, label)
+    scaling, best, cov_inv = load_inputs(args.observables, label, data)
     available = sorted({c for term in scaling for c in term})
 
     coefficients = []  # (name, limits), limits = None when the range has to be chosen automatically
@@ -253,7 +262,7 @@ if __name__ == "__main__":
             parser.error(f"unknown coefficient {coeff}, available: {' '.join(available)}")
         coefficients.append((coeff, [float(x) for x in limits.split(",")] if limits else None))
     npoints = args.points or (201 if len(coefficients) == 1 else 101)
-    print(f"Scanning {', '.join(c for c, _ in coefficients)} using {len(best)} bins of {', '.join(args.observables)}")
+    print(f"Scanning {', '.join(c for c, _ in coefficients)} using {len(best)} bins of {', '.join(args.observables)} ({data})")
 
     os.makedirs(OUT_DIR, exist_ok=True)
     out = f"{OUT_DIR}/scan_" + "_".join(c for c, _ in coefficients)
@@ -263,5 +272,5 @@ if __name__ == "__main__":
     for name in [args.scaling] if args.scaling else list(SCALINGS):
         # the linear-only scaling equation is given by the a_* terms alone
         terms = {term: val for term, val in scaling.items() if len(term) <= SCALINGS[name][0]}
-        title = ", ".join(args.observables) + (" - custom" if args.custom else "")
-        scan(coefficients, name, (terms, best, cov_inv), npoints, f"{out}_{name}{label}", title)
+        title = ", ".join(args.observables) + (" - custom" if args.custom else "") + (" - observed" if args.observed else "")
+        scan(coefficients, name, (terms, best, cov_inv), npoints, f"{out}_{name}{label}" + ("_observed" if args.observed else ""), title)

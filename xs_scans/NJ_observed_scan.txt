@@ -1,0 +1,12 @@
+# NJ OBSERVED (unblinded) likelihood scans: best-fit values and 68% CL (-2 dlnL = 1) uncertainties
+# Source: https://cdaumann.web.cern.ch/Partial_run3_differentials/Smoothed_decorrelation_results/Measurements/Unblinded_results/NJ/index.html
+# Values read from the labels printed on each scan plot (scans/scan_r_<POI>_observed.png)
+# "Total" = black curve ("Observed"), "Stat-only" = red curve
+# The stat-only scan has its own best-fit value, listed separately
+#
+# POI           best_fit  total_up  total_down  stat_best_fit  stat_up  stat_down
+r_NJ_0p0_1p0    1.041     +0.149    -0.148      1.041          +0.143   -0.144
+r_NJ_1p0_2p0    1.032     +0.218    -0.224      1.032          +0.215   -0.223
+r_NJ_2p0_3p0    1.147     +0.354    -0.310      1.147          +0.347   -0.308
+r_NJ_3p0_4p0    1.250     +0.678    -0.658      1.249          +0.665   -0.648
+r_NJ_4p0_100p0  1.660     +0.641    -0.620      1.661          +0.630   -0.617

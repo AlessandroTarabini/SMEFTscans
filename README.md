@@ -35,6 +35,7 @@ python3 likelihoodScan.py chg=-0.01,0.01             # range given by hand
 python3 likelihoodScan.py chg chb                    # 2D: ranges adjusted to contain the 95% CL region
 python3 likelihoodScan.py chg --observables PTH NJ   # only a subset of the observables
 python3 likelihoodScan.py chg --points 401           # points per coefficient
+python3 likelihoodScan.py chg --observed             # observed results instead of the Asimov ones (output labelled _observed)
 ```
 
 ## What each step does
@@ -54,7 +55,8 @@ python3 likelihoodScan.py chg --points 401           # points per coefficient
 3. **`combParam_final.py`**: averages the production modes in each bin, weighted by their SM fiducial cross section in fb
    (`sm_xs` × events per job, see the notes). This is just the weighted average based on the XS from MG5, not the correct approach.
 4. **`likelihoodScan.py`**: `-2 dlnL = (mu(c) - r)^T V^-1 (mu(c) - r) - min`, with the measured signal strengths
-   and the correlation matrix from `xs_scans/`. The uncertainty of each bin is the larger of the up and down ones,
+   (`<obs>_asimov*.txt`, or `<obs>_observed*.txt` with `--observed`) and the correlation matrix from `xs_scans/`
+   (the same matrix for Asimov and observed). The uncertainty of each bin is the larger of the up and down ones,
    the bins that are not in the correlation matrix are not used, and the coefficients that are not scanned are fixed to zero.
    The minimum (best fit) is found inside the scanned ranges with a minimiser (scipy), started from the SM and from the lowest point of the scan.
 

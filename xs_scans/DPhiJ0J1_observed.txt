@@ -1,0 +1,12 @@
+# DPhiJ0J1 OBSERVED (unblinded) likelihood scans: best-fit values and 68% CL (-2 dlnL = 1) uncertainties
+# Source: https://cdaumann.web.cern.ch/Partial_run3_differentials/Smoothed_decorrelation_results/Measurements/Unblinded_results/DPhiJ0J1/index.html
+# Values read from the labels printed on each scan plot (scans/scan_r_<POI>_observed.png)
+# "Total" = black curve ("Observed"), "Stat-only" = red curve
+# The stat-only scan has its own best-fit value, listed separately
+#
+# POI                        best_fit  total_up  total_down  stat_best_fit  stat_up  stat_down
+r_DPhiJ0J1_m10000p0_m3p1416  1.149     +0.111    -0.096      1.149          +0.102   -0.091
+r_DPhiJ0J1_m3p1416_m1p5708   0.634     +0.610    -0.584      0.634          +0.601   -0.578
+r_DPhiJ0J1_m1p5708_0p0       0.396     +0.562    -0.511      0.396          +0.556   -0.507
+r_DPhiJ0J1_0p0_1p5708        1.119     +0.560    -0.520      1.119          +0.550   -0.517
+r_DPhiJ0J1_1p5708_3p1416     0.961     +0.795    -0.611      0.961          +0.787   -0.609

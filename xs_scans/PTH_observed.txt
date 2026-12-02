@@ -1,0 +1,26 @@
+# PTH OBSERVED (unblinded) likelihood scans: best-fit values and 68% CL (-2 dlnL = 1) uncertainties
+# Source: https://cdaumann.web.cern.ch/Partial_run3_differentials/Smoothed_decorrelation_results/Measurements/Unblinded_results/PTH/index.html
+# Values read from the labels printed on each scan plot (scans/scan_r_<POI>_observed.png)
+# "Total" = black curve ("Observed"), "Stat-only" = red curve
+# The stat-only scan has its own best-fit value, listed separately
+#
+# POI                best_fit  total_up  total_down  stat_best_fit  stat_up  stat_down
+r_PTH_0p0_5p0        -0.388    +0.464    -0.486      -0.389         +0.467   -0.486
+r_PTH_5p0_10p0       1.343     +0.439    -0.338      1.343          +0.435   -0.337
+r_PTH_10p0_15p0      0.927     +0.360    -0.482      0.927          +0.358   -0.481
+r_PTH_15p0_20p0      0.937     +0.387    -0.374      0.937          +0.384   -0.372
+r_PTH_20p0_25p0      1.632     +0.422    -0.473      1.632          +0.417   -0.471
+r_PTH_25p0_30p0      0.756     +0.445    -0.440      0.756          +0.441   -0.440
+r_PTH_30p0_35p0      1.185     +0.566    -0.468      1.185          +0.562   -0.465
+r_PTH_35p0_45p0      0.929     +0.313    -0.311      0.929          +0.311   -0.310
+r_PTH_45p0_60p0      1.315     +0.262    -0.284      1.316          +0.258   -0.281
+r_PTH_60p0_80p0      1.010     +0.239    -0.236      1.010          +0.237   -0.235
+r_PTH_80p0_100p0     1.181     +0.265    -0.285      1.181          +0.262   -0.284
+r_PTH_100p0_120p0    0.983     +0.283    -0.340      0.983          +0.280   -0.337
+r_PTH_120p0_140p0    1.304     +0.354    -0.308      1.304          +0.351   -0.306
+r_PTH_140p0_170p0    1.096     +0.249    -0.243      1.096          +0.247   -0.242
+r_PTH_170p0_200p0    1.862     +0.335    -0.300      1.862          +0.329   -0.297
+r_PTH_200p0_250p0    1.308     +0.265    -0.278      1.308          +0.263   -0.276
+r_PTH_250p0_350p0    0.628     +0.244    -0.229      0.628          +0.243   -0.229
+r_PTH_350p0_450p0    0.216     +0.350    -0.304      0.216          +0.349   -0.303
+r_PTH_450p0_10000p0  1.880     +0.669    -0.579      1.880          +0.664   -0.576
