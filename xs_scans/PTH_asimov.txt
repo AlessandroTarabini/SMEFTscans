@@ -1,0 +1,25 @@
+# PTH Asimov likelihood scans: best-fit values and 68% CL (-2 dlnL = 1) uncertainties
+# Source: https://cdaumann.web.cern.ch/Partial_run3_differentials/Smoothed_decorrelation_results/Measurements/Asimov_results/PTH/index.html
+# Values read from the labels printed on each scan plot (scans/scan_r_<POI>.png)
+# "Total" = black curve ("Expected"), "Stat-only" = red curve
+#
+# POI                    best_fit  total_up  total_down  stat_up  stat_down
+r_PTH_0p0_5p0            0.999     +0.477    -0.471      +0.476   -0.471
+r_PTH_5p0_10p0           0.999     +0.337    -0.334      +0.336   -0.334
+r_PTH_10p0_15p0          0.999     +0.352    -0.351      +0.350   -0.351
+r_PTH_15p0_20p0          0.998     +0.378    -0.378      +0.376   -0.377
+r_PTH_20p0_25p0          0.999     +0.408    -0.463      +0.407   -0.463
+r_PTH_25p0_30p0          0.999     +0.447    -0.442      +0.446   -0.442
+r_PTH_30p0_35p0          0.999     +0.461    -0.452      +0.460   -0.452
+r_PTH_35p0_45p0          0.999     +0.304    -0.301      +0.303   -0.300
+r_PTH_45p0_60p0          1.000     +0.252    -0.253      +0.251   -0.252
+r_PTH_60p0_80p0          1.000     +0.242    -0.238      +0.241   -0.238
+r_PTH_80p0_100p0         1.000     +0.261    -0.257      +0.259   -0.257
+r_PTH_100p0_120p0        1.000     +0.280    -0.275      +0.278   -0.274
+r_PTH_120p0_140p0        1.000     +0.307    -0.300      +0.305   -0.300
+r_PTH_140p0_170p0        1.000     +0.249    -0.243      +0.248   -0.242
+r_PTH_170p0_200p0        1.000     +0.288    -0.277      +0.286   -0.277
+r_PTH_200p0_250p0        1.000     +0.258    -0.247      +0.256   -0.247
+r_PTH_250p0_350p0        1.000     +0.259    -0.244      +0.257   -0.244
+r_PTH_350p0_450p0        1.000     +0.430    -0.387      +0.428   -0.386
+r_PTH_450p0_10000p0      1.000     +0.579    -0.495      +0.577   -0.494

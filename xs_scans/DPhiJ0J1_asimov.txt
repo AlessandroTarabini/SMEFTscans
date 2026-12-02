@@ -1,0 +1,12 @@
+# DPhiJ0J1 Asimov likelihood scans: best-fit values and 68% CL (-2 dlnL = 1) uncertainties
+# Source: https://cdaumann.web.cern.ch/Partial_run3_differentials/Smoothed_decorrelation_results/Measurements/Asimov_results/DPhiJ0J1/index.html
+# Values read from the labels printed on each scan plot (scans/scan_r_<POI>.png)
+# "Total" = black curve ("Expected"), "Stat-only" = red curve
+# The stat-only scan has its own best-fit value, listed separately
+#
+# POI                        best_fit  total_up  total_down  stat_best_fit  stat_up  stat_down
+r_DPhiJ0J1_m10000p0_m3p1416  0.998     +0.094    -0.095      0.998          +0.089   -0.092
+r_DPhiJ0J1_m3p1416_m1p5708   1.001     +0.616    -0.583      1.001          +0.610   -0.581
+r_DPhiJ0J1_m1p5708_0p0       1.000     +0.594    -0.530      1.000          +0.587   -0.527
+r_DPhiJ0J1_0p0_1p5708        1.000     +0.561    -0.515      1.000          +0.553   -0.513
+r_DPhiJ0J1_1p5708_3p1416     1.001     +0.646    -0.614      1.001          +0.640   -0.613
