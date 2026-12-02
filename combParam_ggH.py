@@ -1,7 +1,7 @@
 """Build the ggH parameterisation ("common" json format) from the SMEFT@NLO ones.
 
   ggH = loop + tree + tree-loop-2 + tree-loop-4, summed term by term (uncertainties in quadrature),
-  then renamed to the SMEFTsim notation (ROSETTA).
+  then renamed to the SMEFTsim notation (ROSETTA). sm_xs is the one of the loop contribution.
 
   python3 combParam_ggH.py            # -> params/ggH_<obs>.common.json
   python3 combParam_ggH.py --custom   # -> params/ggH_<obs>_custom.common.json (see custom_ggH)
@@ -59,13 +59,13 @@ def load(filename):
 
 
 def add(params):
-    """Sum parameterisations term by term (uncertainties in quadrature)."""
+    """Sum parameterisations term by term (uncertainties in quadrature).
+    sm_xs is not summed: all the contributions describe the same SM cross section, the one of the first (loop) is kept."""
     names = params[0]["names"]
     zeros = np.zeros(len(names))
-    out = {"names": names, "central": {}, "u_MC": {}, "sm_xs": zeros.copy()}
+    out = {"names": names, "central": {}, "u_MC": {}, "sm_xs": params[0]["sm_xs"]}
     for p in params:
         assert p["names"] == names, "Bins do not match between contributions"
-        out["sm_xs"] += p["sm_xs"]
         for term in p["central"]:
             out["central"][term] = out["central"].get(term, zeros) + p["central"][term]
             out["u_MC"][term] = np.sqrt(out["u_MC"].get(term, zeros) ** 2 + p["u_MC"][term] ** 2)

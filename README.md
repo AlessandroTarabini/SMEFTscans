@@ -51,8 +51,8 @@ python3 likelihoodScan.py chg --points 401           # points per coefficient
 
    The linear-only equation is the first line alone. The result is stored expanded,
    as `a_j` (linear) and `b_j_k` (quadratic) terms per bin.
-3. **`combParam_final.py`**: averages the production modes in each bin, weighted by their `sm_xs`.
-   This is just the weighted average based on the XS from MG5, not the correct approach.
+3. **`combParam_final.py`**: averages the production modes in each bin, weighted by their SM fiducial cross section in fb
+   (`sm_xs` × events per job, see the notes). This is just the weighted average based on the XS from MG5, not the correct approach.
 4. **`likelihoodScan.py`**: `-2 dlnL = (mu(c) - r)^T V^-1 (mu(c) - r) - min`, with the measured signal strengths
    and the correlation matrix from `xs_scans/`. The uncertainty of each bin is the larger of the up and down ones,
    the bins that are not in the correlation matrix are not used, and the coefficients that are not scanned are fixed to zero.
@@ -64,7 +64,7 @@ All the inputs are in `/eos/user/a/atarabin/EFTparams/`, except the total width.
 
 | Piece | Input | Used as |
 |---|---|---|
-| ggH | `ggH_SMEFTatNLO/` | loop + tree + tree-loop-2 + tree-loop-4 (`b_cpg_cpg` dropped from tree-loop-4), renamed with `ROSETTA` in `combParam_ggH.py` |
+| ggH | `ggH_SMEFTatNLO/` | loop + tree + tree-loop-2 + tree-loop-4 (`b_cpg_cpg` dropped from tree-loop-4), renamed with `ROSETTA` in `combParam_ggH.py`; `sm_xs` from the loop contribution |
 | qqH | `qqH_largeStat/equations/` | as it is |
 | WH_lep, ZH_lep | `qqH_WHlep_ZHlep_SMEFTsim/equations/` | as it is |
 | ttH | `ttH_SMEFTsim/equations/` | as it is |
@@ -84,8 +84,11 @@ For qqH, WH_lep, ZH_lep and ttH the files without tag are used (e.g. `qqH_SMEFTs
 
 ## Notes
 
-- The ggH `sm_xs` is the sum of the four SMEFT@NLO contributions (about 55, against 0.007 for the loop one alone),
-  so ggH has a weight of at least 0.999 in every bin of the combination.
+- `sm_xs` in the EFT2Obs files is the SM cross section × BR(H → γγ) of each bin after the Rivet selection, in fb,
+  divided by the events per job of the production (`nevents`). `combParam_final.py` multiplies it by `EVENTS_PER_JOB`
+  (in `combParam_scaling.py`: ggH 2500, qqH 3000, WH_lep, ZH_lep and ttH 2000) to weight the production modes in fb.
+  `EVENTS_PER_JOB` has to be updated when a parameterisation is replaced.
+- The four ggH SMEFT@NLO contributions describe the same SM cross section, so the ggH `sm_xs` is the one of the loop contribution, not their sum.
 - The Asimov signal strengths in `xs_scans/` are between 0.996 and 1.001, not exactly 1. When the scan has a degenerate
   direction (ring or valley), the best fit can therefore be anywhere along it, at the same likelihood as the SM to within 1e-4.
 - MJJ is called `MassJ0J1` in `xs_scans/` and in the `--observables` option.

@@ -1,11 +1,13 @@
 """Combine the scaling equations of the production modes into the final one.
 
 In each bin the final scaling equation is the average of the production modes,
-weighted by their SM cross section (the sm_xs entries, i.e. the XS from MG5):
+weighted by their SM fiducial cross section in fb (XS from MG5, after the Rivet selection):
 
-  mu[bin] = sum_p sm_xs_p[bin] * mu_p[bin] / sum_p sm_xs_p[bin]
+  mu[bin] = sum_p xs_p[bin] * mu_p[bin] / sum_p xs_p[bin],   xs_p = sm_xs_p * EVENTS_PER_JOB[p]
 
-Input: the files written by combParam_scaling.py. The output has the same layout.
+sm_xs in the input files is in fb / (events per job), see EVENTS_PER_JOB in combParam_scaling.py.
+
+Input: the files written by combParam_scaling.py. The output has the same layout (sm_xs = sum of xs_p, in fb).
 
   python3 combParam_final.py            # -> scaling/scaling_combined_<obs>.json
   python3 combParam_final.py --custom   # custom treatment (production modes and decay) -> scaling/scaling_combined_<obs>_custom.json
@@ -14,7 +16,7 @@ import argparse
 
 import numpy as np
 
-from combParam_scaling import DECAY, OBSERVABLES, OUT_DIR, PRODUCTION, bin_edges, load_common, write
+from combParam_scaling import DECAY, EVENTS_PER_JOB, OBSERVABLES, OUT_DIR, PRODUCTION, bin_edges, load_common, write
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -32,11 +34,11 @@ if __name__ == "__main__":
                     names = names_p  # the bin names of the first production mode are used in the output
                 # the bin names can differ between production modes (e.g. pt_h_450_inf / pT_h_450_10000): match the lower edges
                 assert [bin_edges(n)[0] for n in names_p] == [bin_edges(n)[0] for n in names], f"Bins do not match for {production} {obs}"
-                xs[production] = np.array(sm_xs, dtype=float)
+                xs[production] = np.array(sm_xs, dtype=float) * EVENTS_PER_JOB[production]  # in fb
             xs_tot = sum(xs.values())
 
             final = {}
-            print(f"\n{obs}: weights per bin")
+            print(f"\n{obs}: weights per bin (fiducial XS x BR in fb: " + ", ".join(f"{p} {x.sum():.3g}" for p, x in xs.items()) + ")")
             for production in PRODUCTION:
                 weight = xs[production] / xs_tot
                 print(f"  {production:7s}" + " ".join("%9.3g" % w for w in weight))

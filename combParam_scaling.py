@@ -43,6 +43,9 @@ PRODUCTION = {
     "ZH_lep": VH_DIR + "/ZH_lep_SMEFTsim_topU3l_CPV.{obs}.common.json",
     "ttH": TTH_DIR + "/ttH_SMEFTsim_topU3l_CPV.{obs}.common.json",
 }
+# sm_xs in the EFT2Obs files is the fiducial XS x BR in fb (after the Rivet selection) divided by the events per job
+# ("nevents" of the production): sm_xs * EVENTS_PER_JOB is in fb. To be updated when a parameterisation is replaced.
+EVENTS_PER_JOB = {"ggH": 2500, "qqH": 3000, "WH_lep": 2000, "ZH_lep": 2000, "ttH": 2000}
 DECAY = {"Hgg": "/eos/user/a/atarabin/EFTparams/Hgg_SMEFTsim/H_aa_SMEFTsim_topU3l_CPV.myh1.common.json"}
 TOT = PARAMS + "/Higgs_tot.json"
 OBSERVABLES = ["PTH", "NJ", "PTJ0", "MJJ", "DPhiJ0J1"]
